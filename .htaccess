@@ -1,0 +1,21 @@
+# MyCitadel V2 - Vendor Configuration
+
+Options -Indexes
+
+<IfModule mod_headers.c>
+    <FilesMatch "\.(css|js|woff|woff2|ttf)$">
+        Header set Access-Control-Allow-Origin "https://beta.mycitadel.lol"
+        Header set Cache-Control "no-cache"
+        Header set X-Content-Type-Options "nosniff"
+        Header unset Expires
+    </FilesMatch>
+</IfModule>
+
+<IfModule mod_mime.c>
+    AddType text/css .css
+    AddType application/javascript .js
+    AddType font/woff2 .woff2
+    AddType font/woff .woff
+    AddType font/ttf .ttf
+    AddType image/webp .webp
+</IfModule>
