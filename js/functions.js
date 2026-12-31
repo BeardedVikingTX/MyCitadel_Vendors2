@@ -1,38 +1,43 @@
+/* DOM helpers: no HTML interpolation, storage, network, or dynamic execution. */
 (function () {
     'use strict';
     const root = document.documentElement;
     const media = window.matchMedia('(prefers-reduced-motion: reduce)');
-    function prefersReducedMotion() {
-        return media.matches || root.dataset.motion === 'reduced';
+    const byId = (id) => document.getElementById(id);
+    function write(id, value) {
+        const node = byId(id);
+        if (node) node.textContent = String(value);
     }
-    function setReducedMotion(reduced) {
-        if (reduced) root.dataset.motion = 'reduced';
+    function reduced() { return media.matches || root.dataset.motion === 'reduced'; }
+    function setReduced(value) {
+        if (value) root.dataset.motion = 'reduced';
         else delete root.dataset.motion;
     }
-    function typeText(element, text, interval) {
-        if (!element) return function () {};
-        let index = 0;
-        let timer = 0;
-        let stopped = false;
+    function typeSequence(node, config) {
+        if (!node || !config.messages.length) return () => {};
+        let message = 0, character = 0, timer = 0, stopped = false;
         function finish() {
             stopped = true;
             window.clearTimeout(timer);
-            element.textContent = text;
+            node.textContent = config.messages[config.messages.length - 1];
         }
-        if (prefersReducedMotion() || document.hidden) {
-            finish();
-            return finish;
-        }
-        element.textContent = '';
         function step() {
             if (stopped) return;
-            if (prefersReducedMotion() || document.hidden) { finish(); return; }
-            index += 1;
-            element.textContent = text.slice(0, index);
-            if (index < text.length) timer = window.setTimeout(step, interval);
+            if (reduced() || document.hidden) { finish(); return; }
+            const text = config.messages[message];
+            character += 1;
+            node.textContent = text.slice(0, character);
+            if (character < text.length) timer = window.setTimeout(step, config.delay);
+            else if (message < config.messages.length - 1) {
+                timer = window.setTimeout(() => {
+                    message += 1;
+                    character = 0;
+                    step();
+                }, config.hold);
+            } else stopped = true;
         }
         step();
         return finish;
     }
-    window.CitadelLanding = Object.freeze({ prefersReducedMotion, setReducedMotion, typeText });
+    window.CitadelHUD = Object.freeze({ byId, write, reduced, setReduced, typeSequence, media });
 })();

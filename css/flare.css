@@ -1,20 +1,30 @@
-/* Visual effects are cosmetic; content is readable if JavaScript is disabled. */
-.signal-dot{width:7px;height:7px;background:var(--slime);border-radius:50%;display:inline-block;box-shadow:0 0 12px rgba(57,255,20,.7);flex:none}
-@keyframes gold-breathe{0%,100%{text-shadow:0 0 13px rgba(212,175,55,.10)}50%{text-shadow:0 0 34px rgba(212,175,55,.32)}}
-@keyframes cursor-blink{0%,48%{opacity:1}49%,100%{opacity:0}}
-@keyframes fortress-arrive{from{transform:scale(1.035)}to{transform:scale(1)}}
-@keyframes gentle-rise{from{opacity:.75;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-@keyframes emblem-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-@keyframes orbit-turn{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
-@keyframes signal-glow{0%,100%{box-shadow:0 0 6px rgba(57,255,20,.35)}50%{box-shadow:0 0 14px rgba(57,255,20,.85)}}
-.gold-title{animation:gold-breathe 5s ease-in-out 3}
-.fortress-image{animation:fortress-arrive 2.5s cubic-bezier(.21,.61,.35,1) both}
-.terminal-cursor{animation:cursor-blink 1.2s step-end 8}
-.signal-dot{animation:signal-glow 3s ease-in-out 3}
-.architecture-emblem .inner-sigil{animation:emblem-float 4s ease-in-out 3}
-.orbit-a{animation:orbit-turn 22s linear 1}
-[data-reveal].revealed{animation:gentle-rise .6s ease-out both}
-@media(max-width:760px){.fortress-image{animation:none}.orbit-a{animation:none}.button-secondary{backdrop-filter:none}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+/* ASGARD MOTION — slow, visible highlights and GPU-friendly transforms. */
+.glow-title{animation:title-glow 7s ease-in-out infinite; text-shadow:0 0 16px #d4af3740}
+.glow-heading{transition:text-shadow .6s;text-shadow:0 0 10px #50367c44}
+.glow-heading:hover{ text-shadow:0 0 22px #d4af3755}
+@keyframes title-glow{0%,100%{text-shadow:0 0 12px #d4af3730,0 0 32px #00bfff15}50%{text-shadow:0 0 20px #d4af3770,0 0 42px #00bfff38}}
+.floating-crest,.security-crest{animation:crest-float 6s ease-in-out infinite}
+@keyframes crest-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-11px)}}
+.ring-a{animation:ring-turn 24s linear infinite}
+.ring-b{animation:ring-turn 36s linear infinite reverse}
+@keyframes ring-turn{to{transform:rotate(360deg)}}
+.terminal-cursor{animation:cursor-breathe 2s ease-in-out infinite}
+@keyframes cursor-breathe{0%,100%{opacity:1}50%{opacity:.3}}
+/* The card's lateral light sweep is slow and only active on intentional hover/focus.
+   Moving a composited background layer avoids animate-layout and mouse tracking. */
+.sweep{overflow:hidden;transition:border-color .35s,transform .35s,background-color .35s}
+.sweep::after{inset:0;width:auto;height:auto;border:0;z-index:-1;background:linear-gradient(115deg,transparent 20%,#d4af3705 35%,#d4af371a 48%,#00bfff15 52%,transparent 70%);transform:translateX(-120%);opacity:0}
+.sweep:hover,.sweep:focus-within{border-color:#b89950;transform:translateY(-3px)}
+.sweep:hover::after,.sweep:focus-within::after{animation:panel-sweep var(--sweep-duration) ease-in-out infinite;opacity:1}
+@keyframes panel-sweep{0%{transform:translateX(-120%)}80%,100%{transform:translateX(120%)}}
+.circle-graphic[data-state="pending"] .connection-line span{animation:link-pulse 2.4s ease-in-out infinite}
+.circle-graphic[data-state="accepted"] .connection-line span{animation:link-pulse 2.4s ease-in-out infinite}
+@keyframes link-pulse{0%,100%{left:0;opacity:.45}50%{left:calc(100% - 8px);opacity:1}}
+/* Reveal animations never hide content by default, even if JavaScript fails. */
+[data-reveal].revealed{animation:rise-in .72s cubic-bezier(.2,.65,.3,1) both}
+@keyframes rise-in{from{opacity:.72;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+[data-motion-zone].is-offscreen,[data-motion-zone].is-offscreen *,html[data-page-hidden="true"] *{animation-play-state:paused!important}
+@media(hover:none){.sweep:hover{transform:none}.sweep:hover::after{animation:none;opacity:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.sweep:hover,.button:hover{transform:none}}
 html[data-motion="reduced"]{scroll-behavior:auto}
-html[data-motion="reduced"] *,html[data-motion="reduced"] *::before,html[data-motion="reduced"] *::after{animation:none!important;transition:none!important}
+html[data-motion="reduced"] *,html[data-motion="reduced"] *::before,html[data-motion="reduced"] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
