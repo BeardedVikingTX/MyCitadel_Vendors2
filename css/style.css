@@ -1,16 +1,16 @@
 /* ASGARD DESIGN SYSTEM — self-hosted fonts, base tokens and accessibility.
    All URLs match the server inventory. Browsers only fetch faces they use. */
-@font-face{font-family:"Citadel Sans";src:url("../Fonts/Roboto/Roboto-VariableFont_wdth,wght.woff2?v=2.0.0-beta.3") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
-@font-face{font-family:"Citadel Display";src:url("../Fonts/Cinzel/Cinzel-VariableFont_wght.woff2?v=2.0.0-beta.3") format("woff2");font-weight:400 900;font-style:normal;font-display:swap}
-@font-face{font-family:"Citadel HUD";src:url("../Fonts/Orbitron/Orbitron-VariableFont_wght.woff2?v=2.0.0-beta.3") format("woff2");font-weight:400 900;font-style:normal;font-display:swap}
-@font-face{font-family:"Citadel Brand";src:url("../Fonts/Audiowide/Audiowide-Regular.woff2?v=2.0.0-beta.3") format("woff2");font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:"Citadel Mono";src:url("../Fonts/asgard-landing-v1/dm-mono-regular.woff2?v=2.0.0-beta.3") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Citadel Sans";src:url("../Fonts/Roboto/Roboto-VariableFont_wdth,wght.woff2?v=2.0.0-beta.4") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Citadel Display";src:url("../Fonts/Cinzel/Cinzel-VariableFont_wght.woff2?v=2.0.0-beta.4") format("woff2");font-weight:400 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Citadel HUD";src:url("../Fonts/Orbitron/Orbitron-VariableFont_wght.woff2?v=2.0.0-beta.4") format("woff2");font-weight:400 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Citadel Brand";src:url("../Fonts/Audiowide/Audiowide-Regular.woff2?v=2.0.0-beta.4") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Citadel Mono";src:url("../Fonts/asgard-landing-v1/dm-mono-regular.woff2?v=2.0.0-beta.4") format("woff2");font-weight:400;font-style:normal;font-display:swap}
 /* Optional theme faces; not requested until a component uses them. */
-@font-face{font-family:"Citadel Rune";src:url("../Fonts/Grenze_Gotisch/GrenzeGotisch-VariableFont_wght.woff2?v=2.0.0-beta.3") format("woff2");font-weight:100 900;font-display:swap}
-@font-face{font-family:"Citadel Tactical";src:url("../Fonts/Black_Ops_One/BlackOpsOne-Regular.woff2?v=2.0.0-beta.3") format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Citadel Retro";src:url("../Fonts/Jersey_15/Jersey15-Regular.woff2?v=2.0.0-beta.3") format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Citadel Grid";src:url("../Fonts/Gruppo/Gruppo-Regular.woff2?v=2.0.0-beta.3") format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Citadel Editorial";src:url("../Fonts/Playfair_Display/PlayfairDisplay-VariableFont_wght.woff2?v=2.0.0-beta.3") format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:"Citadel Rune";src:url("../Fonts/Grenze_Gotisch/GrenzeGotisch-VariableFont_wght.woff2?v=2.0.0-beta.4") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Citadel Tactical";src:url("../Fonts/Black_Ops_One/BlackOpsOne-Regular.woff2?v=2.0.0-beta.4") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Citadel Retro";src:url("../Fonts/Jersey_15/Jersey15-Regular.woff2?v=2.0.0-beta.4") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Citadel Grid";src:url("../Fonts/Gruppo/Gruppo-Regular.woff2?v=2.0.0-beta.4") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Citadel Editorial";src:url("../Fonts/Playfair_Display/PlayfairDisplay-VariableFont_wght.woff2?v=2.0.0-beta.4") format("woff2");font-weight:400 900;font-display:swap}
 :root{
  color-scheme:dark;
  --gold:#d4af37;--gold-light:#ffe2a0;--slime:#39ff14;--green-text:#a0fc89;

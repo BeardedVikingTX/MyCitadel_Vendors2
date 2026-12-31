@@ -3,7 +3,7 @@
     'use strict';
     const freeze = Object.freeze;
     window.CitadelHUDConfig = freeze({
-        release: '2.0.0-beta.3',
+        release: '2.0.0-beta.4',
         environment: 'beta',
         terminal: freeze({
             messages: freeze(['Initializing Project Asgard.', 'Your Circle. Your choice.', 'Privacy is a right, not an upgrade.']),
